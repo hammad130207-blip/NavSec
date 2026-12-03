@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: navsec-backend
+    runtime: docker
+    rootDir: naval
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8080
