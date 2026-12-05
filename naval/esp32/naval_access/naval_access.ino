@@ -8,7 +8,7 @@
 // ===== EDIT THESE =====
 const char* WIFI_NAME  = "YOUR_HOTSPOT_NAME";
 const char* WIFI_PASS  = "YOUR_HOTSPOT_PASSWORD";
-const char* RENDER_URL = "https://YOUR-SERVICE.onrender.com"; // your Render URL (no trailing slash)
+const char* RENDER_URL = "https://navsec.onrender.com"; // your Render URL (no trailing slash)
 const char* KEY        = "YOUR_ADMIN_KEY";                    // same as API_KEY in Render / config.properties
 const char* ZONE       = "Zone%20A";
 

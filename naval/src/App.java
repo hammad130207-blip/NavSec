@@ -117,6 +117,7 @@ public class App {
     }
 
     static void send(HttpExchange x, int code, String type, String body) throws IOException {
+        if (x.getRequestMethod().equals("HEAD")) { x.sendResponseHeaders(code, -1); x.close(); return; }
         byte[] b = body.getBytes(StandardCharsets.UTF_8);
         x.getResponseHeaders().set("Content-Type", type + "; charset=utf-8");
         x.getResponseHeaders().set("Cache-Control", "no-store");
