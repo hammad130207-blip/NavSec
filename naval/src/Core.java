@@ -3,6 +3,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.sql.*;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -79,7 +80,7 @@ public class Core implements AccessService {
     }
 
     private void log(String uid, String name, String zone, String status, String msg) {
-        Map<String, String> m = row(L, LocalDateTime.now().format(F), uid, name, zone, status, msg);
+        Map<String, String> m = row(L, LocalDateTime.now(ZoneId.of("Asia/Kolkata")).format(F), uid, name, zone, status, msg);
         logs.addFirst(m);
         if (logs.size() > 500) logs.removeLast();
         try {
