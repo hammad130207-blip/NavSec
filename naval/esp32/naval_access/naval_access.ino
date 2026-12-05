@@ -1,15 +1,16 @@
 // Board: ESP32 Dev Module.  Library (Library Manager): "MFRC522" by GithubCommunity
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <HTTPClient.h>
 #include <SPI.h>
 #include <MFRC522.h>
 
 // ===== EDIT THESE =====
-const char* WIFI_NAME = "YOUR_HOTSPOT_NAME";
-const char* WIFI_PASS = "YOUR_HOTSPOT_PASSWORD";
-const char* SERVER_IP = "10.112.108.156";   // laptop IP printed by the Java server
-const char* KEY       = "YOUR_ADMIN_KEY";   // same as config.properties
-const char* ZONE      = "Zone%20A";
+const char* WIFI_NAME  = "YOUR_HOTSPOT_NAME";
+const char* WIFI_PASS  = "YOUR_HOTSPOT_PASSWORD";
+const char* RENDER_URL = "https://YOUR-SERVICE.onrender.com"; // your Render URL (no trailing slash)
+const char* KEY        = "YOUR_ADMIN_KEY";                    // same as API_KEY in Render / config.properties
+const char* ZONE       = "Zone%20A";
 
 // ===== PINS (change to match your wiring) =====
 #define SS_PIN    5    // RC522 SDA   (SCK=18, MISO=19, MOSI=23, VCC=3.3V)
@@ -30,10 +31,12 @@ unsigned long motionAt = 0, allowUntil = 0, quietUntil = 0, offAt = 0, pingAt = 
 
 String post(const char* path, String body) {
   if (WiFi.status() != WL_CONNECTED) return "";
+  WiFiClientSecure client;
+  client.setInsecure();
   HTTPClient http;
-  http.setConnectTimeout(2000);
-  http.setTimeout(3000);
-  http.begin(String("http://") + SERVER_IP + ":8080" + path);
+  http.setConnectTimeout(10000);
+  http.setTimeout(15000);
+  http.begin(client, String(RENDER_URL) + path);
   http.addHeader("Content-Type", "application/x-www-form-urlencoded");
   int code = http.POST(String("key=") + KEY + "&zone=" + ZONE + "&source=esp32" + body);
   String res = code == 200 ? http.getString() : "";

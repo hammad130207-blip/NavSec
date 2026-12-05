@@ -14,7 +14,8 @@ public class App {
     public static void main(String[] args) throws Exception {
         Properties c = new Properties();
         try (InputStream in = Files.newInputStream(Path.of("config.properties"))) { c.load(in); }
-        key = c.getProperty("key", "navy123").trim();
+        String envKey = System.getenv("API_KEY");
+        key = (envKey != null && !envKey.isBlank()) ? envKey.trim() : c.getProperty("key", "navy123").trim();
         int port = Integer.parseInt(c.getProperty("port", "8080").trim());
         core = new Core(c);
 
