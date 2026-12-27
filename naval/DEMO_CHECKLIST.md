@@ -1,7 +1,7 @@
 # Naval Access Control — Demo Checklist
 
 ## Tonight
-- [ ] Confirm `config.properties` has your chosen `key` (default `navy123`).
+- [ ] Confirm `API_KEY` is set in your environment (or Render Environment Variables).
 - [ ] In `esp32/naval_access/naval_access.ino`, set `WIFI_NAME`, `WIFI_PASS`, and `KEY` (matching `config.properties`).
 - [ ] Wire the hardware per `README.md` (RC522 on **3V3**, not 5V).
 - [ ] Run the Windows Firewall command once in an **Administrator** PowerShell:

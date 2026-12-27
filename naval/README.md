@@ -7,7 +7,7 @@
    Allow Java through the firewall (tick Private and Public).
 4. Note the Wi-Fi address printed, e.g. 192.168.43.100.
 5. In esp32/naval_access/naval_access.ino set WIFI_NAME, WIFI_PASS, SERVER_IP. Upload.
-6. Open http://localhost:8080 (phone: http://LAPTOP_IP:8080). Enter admin key: navy123
+6. Open http://localhost:8080 (phone: http://LAPTOP_IP:8080). Enter your `API_KEY` in **Admin Key**.
 7. Scan a card -> UID appears in "Register card" -> add name -> scan again -> GRANTED.
 
 ## Wiring used in the code

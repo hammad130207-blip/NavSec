@@ -99,7 +99,7 @@ td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white
 const $=id=>document.getElementById(id);
 let data={logs:[],personnel:[],lastUnknown:""},last=null,filled="",timer;
 try{$("key").value=localStorage.getItem("key")||""}catch(e){}
-$("key").onchange=()=>{try{localStorage.setItem("key",$("key").value)}catch(e){}};
+$("key").onchange=()=>{try{localStorage.setItem("key",$("key").value)}catch(e){}load()};
 async function post(path,f){
  const r=await fetch(path,{method:"POST",body:new URLSearchParams({...f,key:$("key").value})});
  const t=await r.text();$("msg").textContent=r.ok?"Done: "+t:(r.status==403?"Wrong or missing admin key":t);load();return r.ok}
@@ -124,7 +124,9 @@ function draw(){
   const b=document.createElement("button");b.textContent="Remove";b.onclick=()=>confirm("Remove "+p.name+"?")&&post("/api/remove",{uid:p.uid});
   tr.insertCell().appendChild(b);return tr}))}
 async function load(){
- try{data=await(await fetch("/api/data")).json()}catch(e){$("dev").textContent="Server not reachable";return}
+ try{const r=await fetch("/api/data",{headers:{"X-API-Key":$("key").value}});
+  if(r.status==403){$("dev").textContent="Locked (enter admin key)";return}
+  data=await r.json()}catch(e){$("dev").textContent="Server not reachable";return}
  $("dev").textContent=data.online?"ESP32 online":"ESP32 offline";$("db").textContent="Storage: "+data.storage;
  if(data.lastUnknown&&data.lastUnknown!=filled){filled=data.lastUnknown;$("uid").value=filled}
  const top=data.logs[0],id=top?JSON.stringify(top)+data.logs.length:"";

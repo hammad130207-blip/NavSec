@@ -15,7 +15,11 @@ public class App {
         Properties c = new Properties();
         try (InputStream in = Files.newInputStream(Path.of("config.properties"))) { c.load(in); }
         String envKey = System.getenv("API_KEY");
-        key = (envKey != null && !envKey.isBlank()) ? envKey.trim() : c.getProperty("key", "navy123").trim();
+        if (envKey == null || envKey.isBlank()) {
+            System.err.println("ERROR: API_KEY environment variable is required.");
+            System.exit(1);
+        }
+        key = envKey.trim();
         int port = Integer.parseInt(c.getProperty("port", "8080").trim());
         core = new Core(c);
 
@@ -51,6 +55,7 @@ public class App {
             if (!post && (path.equals("/") || path.equals("/index.html"))) {
                 send(x, 200, "text/html", Files.readString(Path.of("web", "index.html")));
             } else if (!post && path.equals("/api/data")) {
+                if (!key.equals(x.getRequestHeaders().getFirst("X-API-Key"))) { send(x, 403, "text/plain", "BAD KEY"); return; }
                 send(x, 200, "application/json", "{\"online\":" + core.online() + ",\"storage\":" + str(core.storage())
                         + ",\"lastUnknown\":" + str(core.lastUnknown()) + ",\"logs\":" + list(core.logs())
                         + ",\"personnel\":" + list(core.personnel()) + "}");
